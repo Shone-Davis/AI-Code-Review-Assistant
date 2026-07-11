@@ -32,7 +32,7 @@ def verify_signature(payload_body: bytes, secret: str, sig_header: str) -> bool:
 # Routes
 
 
-@app.route("/webhook/github", methods={"POST"})
+@app.route("/webhook/github", methods=["POST"])
 def github_webhook():
     # Recieves all Github webhook events
 
