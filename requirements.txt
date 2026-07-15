@@ -1,0 +1,9 @@
+# Web
+flask==3.0.3
+python-dotenv==1.0.1
+
+# GitHub
+PyGithub==2.3.0
+
+# AI
+anthropic==0.28.0
