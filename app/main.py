@@ -60,14 +60,20 @@ def github_webhook():
     action = payload.get("action", "no action field")
     logger.info(f"Verified webhook | event={event_type} | action={action}")
 
-    if event_type == "pull_request":
+    if event_type == "pull_request" and action in ("opened", "synchronize"):
         pr = payload.get("pull_request", {})
         repo = payload.get("repository", {})
+        installation_id = payload.get("installation", {}).get("id")
+
+        repo_full_name = repo.get("full_name")
+        pr_number = pr.get("number")
+
         logger.info(
-            f"  PR #{pr.get('number')} '{pr.get('title')}' "
-            f"in {repo.get('full_name')} "
-            f"[{action}]"
+            f"Enqueueing review for PR #{pr_number} in {repo_full_name}"
         )
+
+        from app.tasks import review_pr_task
+        review_pr_task.delay(repo_full_name, pr_number, installation_id)
 
     return jsonify({"status": "received", "event": event_type}), 200
 

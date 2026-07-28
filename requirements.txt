@@ -7,3 +7,6 @@ PyGithub==2.3.0
 
 # AI
 anthropic==0.117.0
+
+celery==5.6.3
+redis==8.8.0
