@@ -1,5 +1,9 @@
+"""
+Process PR reviews, persist results, and post comments to GitHub.
+"""
 import os
 import logging
+from datetime import datetime, timezone
 from dotenv import load_dotenv
 from celery import Celery
 
@@ -16,17 +20,59 @@ celery_app = Celery(
 
 @celery_app.task(bind=True, max_retries=3)
 def review_pr_task(self, repo_full_name: str, pr_number: int, installation_id: int):
+    """Process a PR review, save results, and post comments to GitHub."""
 
     from app.review import review_pr
+    from flask import Flask
+    from app.database import db
+    from app.models import PullRequestReview, ReviewComment
+    from app.poster import post_review_comments
 
-    logger.info(
-        f"Worker picked up review job: PR #{pr_number} in {repo_full_name}")
+    flask_app = Flask(__name__)
+    flask_app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+    flask_app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    db.init_app(flask_app)
 
-    try:
-        comments = review_pr(repo_full_name, pr_number, installation_id)
-        logger.info(f"Review complete — {len(comments)} comment(s) generated")
-        return {"status": "complete", "comments": comments}
+    with flask_app.app_context():
+        review = PullRequestReview(
+            repo_full_name=repo_full_name,
+            pr_number=pr_number,
+            installation_id=installation_id,
+            status="Processing"
+        )
+        db.session.add(review)
+        db.session.commit()
 
-    except Exception as exc:
-        logger.error(f"Review task failed: {exc}")
-        raise self.retry(exc=exc, countdown=60)
+        try:
+            comments = review_pr(repo_full_name, pr_number, installation_id)
+
+            for c in comments:
+                comment = ReviewComment(
+                    review_id=review.id,
+                    file_path=c["file"],
+                    line_number=c["line"],
+                    severity=c["severity"],
+                    comment_text=c["comment"]
+                )
+                db.session.add(comment)
+
+            post_review_comments(
+                repo_full_name,
+                pr_number,
+                installation_id,
+                comments
+            )
+
+            review.status = "complete"
+            review.completed_at = datetime.now(timezone.utc)
+            db.session.commit()
+
+            logger.info(
+                f"Review complete - {len(comments)} comment(s) saved and posted")
+            return {"status": "complete", "comment_count": len(comments)}
+
+        except Exception as exc:
+            review.status = "failed"
+            db.session.commit()
+            logger.error(f"Review task failed: {exc}")
+            raise self.retry(exc=exc, coutdown=60)

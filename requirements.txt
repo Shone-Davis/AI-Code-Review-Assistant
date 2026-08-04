@@ -1,6 +1,8 @@
 # Web
 flask==3.0.3
 python-dotenv==1.0.1
+flask-sqlalchemy==3.1.1
+flask-cors==4.0.0
 
 # GitHub
 PyGithub==2.3.0
@@ -8,5 +10,9 @@ PyGithub==2.3.0
 # AI
 anthropic==0.117.0
 
+# Queue
 celery==5.6.3
 redis==8.8.0
+
+# Database
+psycopg2-binary==2.9.9
