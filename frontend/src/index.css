@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #58a6ff;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #8b949e;
+}
+
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.repo-name {
+  font-weight: 600;
+  color: #58a6ff;
+  font-size: 0.95rem;
+}
+
+.pr-number {
+  color: #8b949e;
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.card-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.status {
+  font-weight: 500;
+}
+
+.status.complete {
+  color: #3fb950;
+}
+
+.status.processing {
+  color: #d29922;
+}
+
+.status.failed {
+  color: #f85149;
+}
+
+.status.pending {
+  color: #8b949e;
+}
+
+button {
+  background: #21262d;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: #30363d;
+}
+
+.back-btn {
+  margin-bottom: 1.5rem;
+}
+
+.comment-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid #30363d;
+}
+
+.comment-card.error {
+  border-left-color: #f85149;
+}
+
+.comment-card.warning {
+  border-left-color: #d29922;
+}
+
+.comment-card.info {
+  border-left-color: #58a6ff;
+}
+
+.comment-location {
+  font-size: 0.8rem;
+  color: #8b949e;
+  margin-bottom: 0.5rem;
+  font-family: monospace;
+}
+
+.comment-severity {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.comment-severity.error {
+  color: #f85149;
+}
+
+.comment-severity.warning {
+  color: #d29922;
+}
+
+.comment-severity.info {
+  color: #58a6ff;
+}
+
+.comment-text {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #c9d1d9;
+}
