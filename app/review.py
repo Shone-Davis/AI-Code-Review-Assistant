@@ -70,6 +70,7 @@ def chunk_diff(filename: str, patch: str) -> list[str]:
         chunks.append(current_chunk)
 
     logger.info(f"Split {filename} into {len(chunks)} chunk(s)")
+    return chunks
 
 
 def call_claude(diff_chunk: str) -> list[dict]:

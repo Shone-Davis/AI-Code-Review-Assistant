@@ -28,7 +28,7 @@ def post_review_comments(repo_full_name: str, pr_number: int, installation_id: i
         formatted.append({
             "path": c["file"],
             "line": c["line"],
-            "body": f"{severity_emoji} **{c['severity'].upper()}**: {c["comment"]}"
+            "body": f"{severity_emoji} **{c['severity'].upper()}**: {c['comment']}"
         })
     try:
         pr.create_review(
@@ -43,5 +43,5 @@ def post_review_comments(repo_full_name: str, pr_number: int, installation_id: i
         return True
 
     except Exception as e:
-        logger.info(f"Failed to post review to Github: {e}")
+        logger.error(f"Failed to post review to Github: {e}")
         return False

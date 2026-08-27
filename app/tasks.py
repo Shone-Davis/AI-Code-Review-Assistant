@@ -38,7 +38,7 @@ def review_pr_task(self, repo_full_name: str, pr_number: int, installation_id: i
             repo_full_name=repo_full_name,
             pr_number=pr_number,
             installation_id=installation_id,
-            status="Processing"
+            status="processing"
         )
         db.session.add(review)
         db.session.commit()
@@ -56,14 +56,14 @@ def review_pr_task(self, repo_full_name: str, pr_number: int, installation_id: i
                 )
                 db.session.add(comment)
 
-            post_review_comments(
+            posted = post_review_comments(
                 repo_full_name,
                 pr_number,
                 installation_id,
                 comments
             )
 
-            review.status = "complete"
+            review.status = "complete" if posted else "failed"
             review.completed_at = datetime.now(timezone.utc)
             db.session.commit()
 
@@ -75,4 +75,4 @@ def review_pr_task(self, repo_full_name: str, pr_number: int, installation_id: i
             review.status = "failed"
             db.session.commit()
             logger.error(f"Review task failed: {exc}")
-            raise self.retry(exc=exc, coutdown=60)
+            raise self.retry(exc=exc, countdown=60)
