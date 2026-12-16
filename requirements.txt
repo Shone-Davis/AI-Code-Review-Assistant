@@ -17,3 +17,4 @@ redis==8.0.1
 
 # Database
 psycopg2-binary==2.9.9
+SQLAlchemy==2.0.51

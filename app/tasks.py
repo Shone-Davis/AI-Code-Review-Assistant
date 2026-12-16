@@ -24,12 +24,12 @@ def review_pr_task(self, repo_full_name: str, pr_number: int, installation_id: i
 
     from app.review import review_pr
     from flask import Flask
-    from app.database import db
+    from app.database import db, database_url
     from app.models import PullRequestReview, ReviewComment
     from app.poster import post_review_comments
 
     flask_app = Flask(__name__)
-    flask_app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+    flask_app.config["SQLALCHEMY_DATABASE_URI"] = database_url()
     flask_app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(flask_app)
 
