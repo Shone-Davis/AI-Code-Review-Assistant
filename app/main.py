@@ -22,6 +22,8 @@ origins = os.getenv(
 CORS(app, resources={
      r"/api/*": {"origins": [o.strip() for o in origins.split(",")]}})
 
+from app import models  # noqa: F401  # import registers the tables with db.metadata
+
 with app.app_context():
     db.create_all()
 
