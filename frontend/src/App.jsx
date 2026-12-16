@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react"
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000"
+const headers = { "X-API-Key": import.meta.env.VITE_API_KEY }
 
 function App() {
   const [reviews, setReviews] = useState([])
@@ -6,7 +8,7 @@ function App() {
   const [reviewDetails, setReviewDetails] = useState(null)
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/reviews")
+    fetch(`${API}/api/reviews`, { headers })
       .then(res => res.json())
       .then(data => setReviews(data))
   }, [])
@@ -16,7 +18,7 @@ function App() {
       setReviewDetails(null)
       return
     }
-    fetch(`http://localhost:5000/api/reviews/${selectedReview.id}`)
+    fetch(`${API}/api/reviews/${selectedReview.id}`, { headers })
       .then(res => res.json())
       .then(data => setReviewDetails(data))
   }, [selectedReview])
