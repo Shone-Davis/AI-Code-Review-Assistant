@@ -30,7 +30,7 @@ Install the App on the repositories you want reviewed.
 ## Running
 
 ```bash
-python app/main.py                                          # :5000
+python -m app.main                                         # :5000
 ngrok http 5000
 celery -A celery_worker.celery_app worker --loglevel=info
 cd frontend && npm install && npm run dev                   # :5173
